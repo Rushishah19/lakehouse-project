@@ -14,26 +14,28 @@ A fully local data lakehouse built from scratch using open-source tools, impleme
 | Busiest Day | 2024-01-27 |
 
 ## Architecture
+```
 Raw Data (NYC Taxi Parquet)
-↓
-[Python Ingest Script]
-↓
-Bronze Layer (MinIO)
-Raw parquet files, untouched
-↓
-[PySpark Cleaning Job]
-↓
-Silver Layer
-Cleaned, typed, filtered
-↓
-[PySpark Aggregation Job]
-↓
-Gold Layer
-Daily + hourly aggregations
-↓
-[DuckDB + Streamlit]
-↓
-Interactive Dashboard
+        ↓
+   [Python Ingest Script]
+        ↓
+  Bronze Layer (MinIO)
+  Raw parquet files, untouched
+        ↓
+   [PySpark Cleaning Job]
+        ↓
+  Silver Layer
+  Cleaned, typed, filtered
+        ↓
+   [PySpark Aggregation Job]
+        ↓
+  Gold Layer
+  Daily + hourly aggregations
+        ↓
+   [DuckDB + Streamlit]
+        ↓
+  Interactive Dashboard
+```
 
 ## Tech Stack
 
@@ -57,7 +59,7 @@ Interactive Dashboard
 
 ## Dataset
 
-NYC Yellow Taxi Trip Data — January 2024 (47.6MB)
+NYC Yellow Taxi Trip Data — January 2024 (47.6MB)  
 Source: NYC Taxi and Limousine Commission (TLC)
 
 ## Key Insights from the Data
@@ -129,6 +131,8 @@ curl -L "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01
 .venv/bin/streamlit run notebooks/dashboard.py
 ```
 
+## Project Structure
+```
 LakeHouse/
 ├── airflow/
 │   └── dags/
@@ -150,15 +154,18 @@ LakeHouse/
 │       └── lakehouse.properties     # Trino connector config
 ├── docker-compose.yml               # Full stack definition
 └── README.md
+```
 
 ## Airflow Pipeline
 
 The pipeline is orchestrated as an Airflow DAG with three sequential tasks:
+```
 ingest_bronze → transform_silver → transform_gold
+```
 
-Scheduled to run daily. Access the Airflow UI at http://localhost:8082 with credentials admin/admin.
+Scheduled to run daily. Access the Airflow UI at http://localhost:8082 with credentials `admin` / `admin`.
 
 ## Author
 
-Rushi Shah
+Rushi Shah  
 [GitHub](https://github.com/Rushishah19) · [LinkedIn](https://www.linkedin.com/in/rushi-shah)
