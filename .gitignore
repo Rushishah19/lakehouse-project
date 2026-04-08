@@ -1,0 +1,24 @@
+# Data files (too large for GitHub)
+data/raw/
+data/silver/
+data/gold/
+data/trino/
+
+# Trino CLI jar
+trino-cli.jar
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ivy2.5.2/
+
+# Spark
+*.crc
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store
