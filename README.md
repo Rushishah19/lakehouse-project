@@ -129,7 +129,6 @@ curl -L "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01
 .venv/bin/streamlit run notebooks/dashboard.py
 ```
 
-## Project Structure
 LakeHouse/
 ├── airflow/
 │   └── dags/
